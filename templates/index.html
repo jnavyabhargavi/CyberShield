@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CyberShield</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1{
+            color: #1e3a8a;
+        }
+
+        .box{
+            width: 320px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0px 5px 15px gray;
+        }
+
+        .total{
+            background:#2563eb;
+        }
+
+        .failed{
+            background:#dc2626;
+        }
+
+        .success{
+            background:#16a34a;
+        }
+
+        .risk{
+            background:#ea580c;
+        }
+
+        .chart{
+            background:white;
+            color:black;
+            width:700px;
+        }
+
+        h2{
+            margin-top:0;
+        }
+
+        p{
+            font-size:18px;
+        }
+
+        hr{
+            border:1px solid white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>🛡️ CyberShield</h1>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+    <input type="file" name="logfile">
+
+    <br><br>
+
+    <input type="submit" value="Upload Log File">
+
+</form>
+
+<br>
+
+<div class="box total">
+    <h2>📄 Total Logs</h2>
+    <h1>{{ total }}</h1>
+</div>
+
+<div class="box failed">
+    <h2>❌ Failed Logins</h2>
+    <h1>{{ failed }}</h1>
+</div>
+
+<div class="box success">
+    <h2>✅ Successful Logins</h2>
+    <h1>{{ success }}</h1>
+</div>
+
+<div class="box risk">
+    <h2>🚨 High Risk IPs</h2>
+
+    {% if high_risk %}
+
+        {% for ip, count in high_risk %}
+
+            <p><b>{{ ip }}</b></p>
+            <p>Failed Logins: {{ count }}</p>
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>✅ No High Risk IPs</p>
+
+    {% endif %}
+
+</div>
+
+<div class="box chart">
+    {{ chart|safe }}
+</div>
+
+</body>
+
+</html>
